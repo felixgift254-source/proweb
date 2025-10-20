@@ -126,7 +126,7 @@ export const LINKS: LinkItem[] = [
   {
     name: 'GitHub Repositories',
     description: 'Explore all my public code and contributions.',
-    href: 'https://github.com/felixonyango',
+    href: 'https://github.com/',
     icon: <GithubIcon />,
   },
   {
