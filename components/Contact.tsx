@@ -1,6 +1,21 @@
 import React, { useState, FormEvent } from 'react';
 import { EmailIcon, PhoneIcon, LocationIcon } from './Icons';
 
+// --- GOOGLE FORM CONFIGURATION ---
+// 1. Create a Google Form with fields for "Name", "Email", and "Message".
+// 2. Click the "Send" button, go to the "Send via link" tab (🔗), and copy the link.
+// 3. Paste the link and replace 'viewform' with 'formResponse' to get your action URL.
+const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse'; // 👈 PASTE YOUR URL HERE
+
+// 4. Get the 'entry' IDs for your form fields:
+//    - Go to the live form (preview mode).
+//    - Right-click on an input field and select "Inspect".
+//    - Find the 'name' attribute of the input element (e.g., 'entry.123456789').
+const NAME_ENTRY_ID = 'entry.YOUR_NAME_ID';       // 👈 PASTE NAME ENTRY ID HERE
+const EMAIL_ENTRY_ID = 'entry.YOUR_EMAIL_ID';      // 👈 PASTE EMAIL ENTRY ID HERE
+const MESSAGE_ENTRY_ID = 'entry.YOUR_MESSAGE_ID'; // 👈 PASTE MESSAGE ENTRY ID HERE
+// ------------------------------------
+
 const contactDetails = [
   {
     icon: <EmailIcon className="w-10 h-10 text-emerald-400 flex-shrink-0" />,
@@ -21,24 +36,47 @@ const contactDetails = [
   },
 ];
 
-const Contact: React.FC = () => {
-  const [status, setStatus] = useState('');
+type Status = {
+  type: 'idle' | 'submitting' | 'success' | 'error';
+  message: string;
+};
 
-  const handleSubmit = (e: FormEvent) => {
+const Contact: React.FC = () => {
+  const [status, setStatus] = useState<Status>({ type: 'idle', message: '' });
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // In a real app, you'd handle form submission here (e.g., send to an API endpoint)
-    // For this demo, we'll just simulate a success message.
+    
+    if (GOOGLE_FORM_URL.includes('YOUR_FORM_ID')) {
+      setStatus({ type: 'error', message: 'Please configure the Google Form URL in Contact.tsx.' });
+      return;
+    }
+    
+    setStatus({ type: 'submitting', message: 'Sending...' });
+
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const message = formData.get('message');
     
-    console.log('Form Submitted:', { name, email, message });
+    const body = new URLSearchParams();
+    body.append(NAME_ENTRY_ID, formData.get('name') as string);
+    body.append(EMAIL_ENTRY_ID, formData.get('email') as string);
+    body.append(MESSAGE_ENTRY_ID, formData.get('message') as string);
 
-    setStatus('Thank you for your message! I will get back to you shortly.');
-    form.reset();
-    setTimeout(() => setStatus(''), 5000); // Clear message after 5 seconds
+    try {
+      await fetch(GOOGLE_FORM_URL, {
+        method: 'POST',
+        body,
+        mode: 'no-cors', // This is important for submitting to Google Forms from a browser
+      });
+      
+      setStatus({ type: 'success', message: 'Thank you for your message! I will get back to you shortly.' });
+      form.reset();
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setStatus({ type: 'error', message: 'An error occurred. Please try again later.' });
+    } finally {
+      setTimeout(() => setStatus({ type: 'idle', message: '' }), 5000);
+    }
   };
 
   return (
@@ -124,14 +162,18 @@ const Contact: React.FC = () => {
           <div className="text-center">
             <button
               type="submit"
-              className="bg-emerald-500 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-emerald-600 transition-transform transform hover:scale-105 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 disabled:bg-slate-600"
+              disabled={status.type === 'submitting'}
+              className="bg-emerald-500 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-emerald-600 transition-transform transform hover:scale-105 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 disabled:bg-stone-600 disabled:cursor-wait"
             >
-              Send Message
+              {status.type === 'submitting' ? 'Sending...' : 'Send Message'}
             </button>
           </div>
         </form>
-        {status && (
-          <p className="mt-6 text-center text-emerald-400 animate-fade-in-up">{status}</p>
+        {status.type !== 'idle' && status.message && (
+          <p className={`mt-6 text-center animate-fade-in-up ${
+            status.type === 'success' ? 'text-emerald-400' : 
+            status.type === 'error' ? 'text-red-400' : 'text-stone-400'
+          }`}>{status.message}</p>
         )}
       </div>
     </section>
