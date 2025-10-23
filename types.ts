@@ -9,7 +9,6 @@ export interface Skill {
 export interface Project {
   title: string;
   description: string;
-  details: string;
   tags: string[];
   imageUrl: string;
   liveUrl?: string;
@@ -30,7 +29,7 @@ export interface Testimonial {
 }
 
 export interface LinkItem {
-  name: string;
+  name:string;
   description: string;
   href: string;
   icon: ReactElement;

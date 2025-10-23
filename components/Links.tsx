@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LINKS } from '../constants';
+import { LINKS, RESUME_DATA } from '../constants';
 import Modal from './Modal';
 
 const ElevatorPitchContent: React.FC = () => (
@@ -16,11 +16,51 @@ const ElevatorPitchContent: React.FC = () => (
     </div>
 );
 
+// A simple parser to convert the resume string into styled JSX elements.
+const parseResume = (text: string) => {
+  const lines = text.trim().split('\n');
+  const elements: React.ReactNode[] = [];
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.startsWith('###')) {
+      elements.push(<h3 key={i} className="text-xl font-bold text-white mt-4 mb-1">{line.replace('### ', '')}</h3>);
+    } else if (line.startsWith('##')) {
+      elements.push(<h2 key={i} className="text-2xl font-bold text-white mt-6 mb-3 border-b border-stone-600 pb-2">{line.replace('## ', '')}</h2>);
+    } else if (line.startsWith('#')) {
+      const parts = line.replace('# ', '').split(' - ');
+      elements.push(
+        <div key={i} className="mb-6">
+          <h1 className="text-4xl font-extrabold text-white">{parts[0]}</h1>
+          <p className="text-emerald-400 text-xl">{parts[1]}</p>
+        </div>
+      );
+    } else if (line.startsWith('- **')) {
+      const [key, value] = line.replace('- **', '').split(':**');
+      elements.push(<p key={i} className="mb-1"><strong className="font-semibold text-stone-200">{key}:</strong> {value}</p>);
+    } else if (line.startsWith('-')) {
+      elements.push(<li key={i} className="mb-2 list-disc ml-5 text-stone-300">{line.substring(2)}</li>);
+    } else if (line.trim() !== '') {
+      elements.push(<p key={i} className="text-stone-300 mb-3 leading-relaxed">{line}</p>);
+    }
+  }
+  return elements;
+};
+
+
+const ResumeContent: React.FC = () => {
+    return <div className="prose prose-invert max-w-none">{parseResume(RESUME_DATA)}</div>;
+};
+
 const Links: React.FC = () => {
   const [isPitchModalOpen, setIsPitchModalOpen] = useState(false);
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   const handleOpenPitchModal = () => setIsPitchModalOpen(true);
   const handleClosePitchModal = () => setIsPitchModalOpen(false);
+
+  const handleOpenResumeModal = () => setIsResumeModalOpen(true);
+  const handleCloseResumeModal = () => setIsResumeModalOpen(false);
 
   return (
     <>
@@ -47,16 +87,41 @@ const Links: React.FC = () => {
                 >
                   {cardContent}
                 </button>
-              )
+              );
             }
+
+             if (link.href === '#resume') {
+              return (
+                <button
+                  key={link.name}
+                  onClick={handleOpenResumeModal}
+                  className="group bg-stone-800 p-8 rounded-lg border border-stone-700 flex flex-col items-center text-center transition-all duration-300 hover:border-emerald-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/20 w-full"
+                >
+                  {cardContent}
+                </button>
+              );
+            }
+            
+            const commonClasses = "group bg-stone-800 p-8 rounded-lg border border-stone-700 flex flex-col items-center text-center transition-all duration-300";
+            const isPlaceholder = link.href === '#';
+            
+            if (isPlaceholder) {
+              return (
+                <div key={link.name} className={`${commonClasses} opacity-60 cursor-not-allowed`}>
+                    {cardContent}
+                </div>
+              );
+            }
+            
+            const isExternal = link.href.startsWith('http');
 
             return (
               <a
                 key={link.name}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-stone-800 p-8 rounded-lg border border-stone-700 flex flex-col items-center text-center transition-all duration-300 hover:border-emerald-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/20"
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                className={`${commonClasses} hover:border-emerald-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/20`}
               >
                 {cardContent}
               </a>
@@ -71,6 +136,14 @@ const Links: React.FC = () => {
         title="My Elevator Pitch"
       >
         <ElevatorPitchContent />
+      </Modal>
+
+      <Modal
+        isOpen={isResumeModalOpen}
+        onClose={handleCloseResumeModal}
+        title="Felix Onyango's Resume"
+      >
+        <ResumeContent />
       </Modal>
     </>
   );

@@ -2,18 +2,14 @@ import React, { useState, FormEvent } from 'react';
 import { EmailIcon, PhoneIcon, LocationIcon } from './Icons';
 
 // --- GOOGLE FORM CONFIGURATION ---
-// 1. Create a Google Form with fields for "Name", "Email", and "Message".
-// 2. Click the "Send" button, go to the "Send via link" tab (🔗), and copy the link.
-// 3. Paste the link and replace 'viewform' with 'formResponse' to get your action URL.
-const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse'; // 👈 PASTE YOUR URL HERE
+// The form is now connected to your Google Form.
+// URL: https://docs.google.com/forms/d/e/1FAIpQLSdRxmqFR4cDLeN-Fcs13sWGYQejhYtLEhP40YdtiB4dGVnrYw/viewform
+const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdRxmqFR4cDLeN-Fcs13sWGYQejhYtLEhP40YdtiB4dGVnrYw/formResponse';
 
-// 4. Get the 'entry' IDs for your form fields:
-//    - Go to the live form (preview mode).
-//    - Right-click on an input field and select "Inspect".
-//    - Find the 'name' attribute of the input element (e.g., 'entry.123456789').
-const NAME_ENTRY_ID = 'entry.YOUR_NAME_ID';       // 👈 PASTE NAME ENTRY ID HERE
-const EMAIL_ENTRY_ID = 'entry.YOUR_EMAIL_ID';      // 👈 PASTE EMAIL ENTRY ID HERE
-const MESSAGE_ENTRY_ID = 'entry.YOUR_MESSAGE_ID'; // 👈 PASTE MESSAGE ENTRY ID HERE
+// Entry IDs have been configured for your form fields.
+const NAME_ENTRY_ID = 'entry.2005620554';
+const EMAIL_ENTRY_ID = 'entry.1045781291';
+const MESSAGE_ENTRY_ID = 'entry.839337160';
 // ------------------------------------
 
 const contactDetails = [
@@ -46,11 +42,6 @@ const Contact: React.FC = () => {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    if (GOOGLE_FORM_URL.includes('YOUR_FORM_ID')) {
-      setStatus({ type: 'error', message: 'Please configure the Google Form URL in Contact.tsx.' });
-      return;
-    }
     
     setStatus({ type: 'submitting', message: 'Sending...' });
 

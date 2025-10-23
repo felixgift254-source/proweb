@@ -29,36 +29,32 @@ export const PROJECTS: Project[] = [
   {
     title: 'Alpha-A',
     description: 'A cutting-edge data visualization platform that provides real-time analytics for enterprise clients. Built with D3.js and React.',
-    details: 'Built using a modular architecture with React for the frontend, allowing for reusable components and efficient state management with Redux Toolkit. The backend is a Node.js Express server that serves a RESTful API. D3.js is used for creating dynamic and interactive charts, which are updated in real-time using WebSockets.',
     tags: ['React', 'D3.js', 'TypeScript', 'Node.js'],
-    imageUrl: 'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1106&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80',
     liveUrl: '#',
     githubUrl: '#',
   },
   {
     title: 'BizFlow Suite',
     description: 'An e-commerce solution with a custom Gemini-powered chatbot for customer support, enhancing user engagement and sales.',
-    details: 'This project leverages Next.js for server-side rendering, ensuring optimal SEO and fast initial page loads. The chatbot is powered by the Google Gemini API, with a custom backend endpoint to handle prompt engineering and stream responses. Stripe integration handles secure payment processing, and a PostgreSQL database stores product and user data.',
     tags: ['Next.js', 'Gemini API', 'Stripe', 'PostgreSQL'],
-    imageUrl: 'https://images.unsplash.com/photo-1557821552-17105176677c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80',
     liveUrl: '#',
     githubUrl: '#',
   },
   {
     title: 'AI-Powered Workflow Automation',
     description: 'An automation suite that leverages the Gemini API to streamline repetitive tasks like email summarization and code documentation.',
-    details: 'Developed using Python, this project consists of several scripts that integrate with the Google Gemini API. One script monitors an email inbox, summarizes incoming messages, and categorizes them by urgency. Another script analyzes code commits, auto-generates documentation, and suggests improvements. This suite demonstrates practical applications of AI in boosting personal productivity.',
     tags: ['AI Automation', 'Python', 'Gemini API', 'Node.js'],
-    imageUrl: 'https://images.unsplash.com/photo-1678483789107-003a3d5449a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1620712943543-2858200f7456?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80',
     liveUrl: '#',
     githubUrl: '#',
   },
   {
     title: 'Network Home-Lab',
     description: 'A comprehensive home-lab setup for network testing, security research, and IoT device management, containerized with Docker.',
-    details: 'This ongoing project features a pfSense firewall for advanced routing and security, multiple VLANs to segment traffic for IoT, guest, and trusted devices, and a Pi-hole for network-wide ad-blocking. Containerized services like a Unifi Controller and various monitoring tools are managed using Docker, a sandboxed environment for experimenting with network configurations and security policies.',
     tags: ['Networking', 'Docker', 'Security', 'pfSense'],
-    imageUrl: 'https://images.unsplash.com/photo-1590903348148-a7337a41985f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1528312174323-e40e40a40549?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80',
     liveUrl: '#',
     githubUrl: '#',
   },
@@ -98,6 +94,11 @@ export const TESTIMONIALS: Testimonial[] = [
   }
 ];
 
+// --- RESOURCES & DOWNLOADS ---
+// Instructions:
+// The "My Resume" link now opens an interactive digital resume page.
+// The content is pulled from the RESUME_DATA constant below.
+// To update other links, replace the placeholder '#' href values.
 export const LINKS: LinkItem[] = [
   {
     name: 'My Elevator Pitch',
@@ -107,8 +108,8 @@ export const LINKS: LinkItem[] = [
   },
   {
     name: 'My Resume',
-    description: 'View or download my detailed professional resume.',
-    href: '#',
+    description: 'View my detailed professional resume.',
+    href: '#resume',
     icon: <DocumentIcon />,
   },
   {
@@ -120,13 +121,13 @@ export const LINKS: LinkItem[] = [
   {
     name: 'Case Studies',
     description: 'In-depth analysis of key projects and their impact.',
-    href: '#',
+    href: '#projects',
     icon: <CaseStudyIcon />,
   },
   {
     name: 'GitHub Repositories',
     description: 'Explore all my public code and contributions.',
-    href: 'https://github.com/',
+    href: 'https://github.com/felixonyango',
     icon: <GithubIcon />,
   },
   {
@@ -136,3 +137,47 @@ export const LINKS: LinkItem[] = [
     icon: <PresentationIcon />,
   },
 ];
+
+export const RESUME_DATA = `
+# Felix Onyango - Full Stack Developer & Network Engineer
+
+## Summary
+A highly skilled and motivated Full Stack Developer & Network Engineer with over 8 years of experience specializing in web application development and network infrastructure management. Proven ability to lead projects, architect robust applications and secure networks, and integrate cutting-edge technologies like the Gemini API to build exceptional, AI-enhanced solutions.
+
+## Skills
+- **Languages:** TypeScript, JavaScript (ES6+), HTML5, CSS3, Python, PHP
+- **Frameworks/Libraries:** React, Next.js, Node.js, Express, Laravel, Redux
+- **Styling:** Tailwind CSS, Styled-Components, SCSS
+- **Databases:** PostgreSQL, MongoDB, Firebase
+- **APIs & AI:** Google Gemini API, RESTful APIs, GraphQL, AI Automation
+- **Networking & Infra:** TCP/IP, DNS, CDNs, Docker, Cisco, VPN, Firewalls, pfSense
+- **Tools:** Git, Webpack, Vite, Figma, Jira
+
+## Experience
+
+### Lead Full Stack & Network Engineer | Tech Solutions Inc. | 2020 - Present
+- Led the full stack development of a flagship data analytics dashboard using React, D3.js, and a Node.js backend, resulting in a 30% increase in user engagement.
+- Architected and integrated the Gemini API to create an AI-powered code assistant for internal developers, involving both frontend and backend services, boosting productivity by 15%.
+- Designed and maintained the company's internal network infrastructure, improving reliability and security.
+- Mentored junior engineers, conducted code reviews, and established best practices for full stack development.
+
+### Full Stack Developer & Jr. Network Admin | Innovate Co. | 2017 - 2020
+- Developed and maintained a high-traffic e-commerce platform using React, Redux, and Node.js, handling both the responsive user interface and the back-end order processing logic.
+- Managed network devices, performed regular maintenance, and provided technical support for network-related issues.
+- Collaborated with UX/UI designers to translate Figma mockups into pixel-perfect, functional components and robust APIs.
+- Improved application performance by 40% through front-end optimization, lazy loading techniques, and back-end query optimization.
+
+## Projects
+
+### Alpha-A
+A data visualization platform providing real-time analytics. Tech stack: React, D3.js, TypeScript, Node.js.
+
+### BizFlow Suite
+An e-commerce solution with a Gemini-powered chatbot for customer support. Tech stack: Next.js, Gemini API, Stripe, PostgreSQL.
+
+### AI-Powered Workflow Automation
+An automation suite using the Gemini API to streamline tasks like email summarization and code documentation. Tech stack: AI Automation, Python, Gemini API.
+
+### Network Home-Lab
+A home lab for network testing and security research using Docker and pfSense. Tech stack: Networking, Docker, Security, pfSense.
+`;

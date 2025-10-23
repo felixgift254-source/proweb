@@ -1,24 +1,9 @@
-
 import React, { useState, useMemo } from 'react';
 import { PROJECTS } from '../constants';
-import { Project } from '../types';
-import { GithubIcon, LinkIcon, ArrowRightIcon } from './Icons';
-import Modal from './Modal';
+import { GithubIcon, LinkIcon } from './Icons';
 
 const Projects: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<string>('All');
-
-  const handleViewDetails = (project: Project) => {
-    setSelectedProject(project);
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setTimeout(() => setSelectedProject(null), 300); 
-  };
 
   const allTags = useMemo(() => ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.tags)))], []);
 
@@ -68,53 +53,25 @@ const Projects: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="mt-auto pt-4 border-t border-stone-700">
-                  <button 
-                    onClick={() => handleViewDetails(project)}
-                    className="group flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors font-semibold"
-                    aria-label={`View details for ${project.title}`}
-                  >
-                    <span>View Details</span>
-                    <ArrowRightIcon className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
+                <div className="mt-auto pt-4 border-t border-stone-700 flex items-center space-x-6">
+                    {project.liveUrl && project.liveUrl !== '#' && (
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                        <LinkIcon className="w-5 h-5" />
+                        Live Demo
+                        </a>
+                    )}
+                    {project.githubUrl && project.githubUrl !== '#' && (
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-stone-300 hover:text-emerald-400 transition-colors">
+                        <GithubIcon className="w-6 h-6" />
+                        View Code
+                        </a>
+                    )}
                 </div>
               </div>
             </div>
           ))}
         </div>
       </section>
-
-      {selectedProject && (
-        <Modal 
-          isOpen={isModalOpen} 
-          onClose={handleCloseModal}
-          title={selectedProject.title}
-        >
-          <div className="space-y-6">
-            <img src={selectedProject.imageUrl} alt={selectedProject.title} className="w-full h-64 object-cover rounded-lg" />
-            <div className="flex flex-wrap gap-2">
-                {selectedProject.tags.map((tag) => (
-                    <span key={tag} className="bg-emerald-900/50 text-emerald-300 text-sm font-medium px-3 py-1 rounded-full">{tag}</span>
-                ))}
-            </div>
-            <p className="text-stone-300 text-lg leading-relaxed">{selectedProject.details}</p>
-            <div className="flex items-center space-x-6 mt-6 pt-6 border-t border-stone-700">
-                {selectedProject.liveUrl && (
-                    <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-lg font-semibold bg-emerald-500 text-white py-2 px-6 rounded-lg hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/20">
-                    <LinkIcon className="w-5 h-5" />
-                    Live Demo
-                    </a>
-                )}
-                {selectedProject.githubUrl && (
-                    <a href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-lg font-semibold text-stone-300 hover:text-emerald-400 transition-colors">
-                    <GithubIcon className="w-6 h-6" />
-                    View Code
-                    </a>
-                )}
-            </div>
-          </div>
-        </Modal>
-      )}
     </>
   );
 };
