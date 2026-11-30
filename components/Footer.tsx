@@ -1,5 +1,5 @@
 import React from 'react';
-import { GithubIcon, LinkedInIcon, TwitterIcon, InstagramIcon, YouTubeIcon } from './Icons';
+import { GithubIcon, LinkedInIcon, TwitterIcon } from './Icons';
 
 const Footer: React.FC = () => {
   return (
@@ -9,20 +9,32 @@ const Footer: React.FC = () => {
           &copy; {new Date().getFullYear()} Felix Onyango. All Rights Reserved.
         </p>
         <div className="flex items-center space-x-6">
-          <a href="https://github.com/felixonyango" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" aria-label="Felix Onyango's GitHub profile">
+          <a 
+            href="https://github.com/felixgift254-source" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" 
+            aria-label="Felix Onyango on GitHub"
+          >
             <GithubIcon className="w-6 h-6" />
           </a>
-          <a href="https://www.linkedin.com/in/felixonyango" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" aria-label="Felix Onyango's LinkedIn profile">
+          <a 
+            href="https://www.linkedin.com/in/felixonyango" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" 
+            aria-label="Felix Onyango on LinkedIn"
+          >
             <LinkedInIcon className="w-6 h-6" />
           </a>
-          <a href="https://twitter.com/felixonyango" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" aria-label="Felix Onyango's Twitter profile">
+          <a 
+            href="https://twitter.com/felixonyango" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" 
+            aria-label="Felix Onyango on X"
+          >
             <TwitterIcon className="w-6 h-6" />
-          </a>
-          <a href="https://instagram.com/felixonyango" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" aria-label="Felix Onyango's Instagram profile">
-            <InstagramIcon className="w-6 h-6" />
-          </a>
-          <a href="https://youtube.com/@felixonyango" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-emerald-400 transition-transform transform hover:scale-110" aria-label="Felix Onyango's YouTube channel">
-            <YouTubeIcon className="w-6 h-6" />
           </a>
         </div>
       </div>

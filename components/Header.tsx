@@ -7,9 +7,13 @@ const META_INFO = {
     title: 'Felix Onyango - Full Stack Developer & Network Engineer',
     description: "Crafting exceptional digital experiences and robust network infrastructures, blending elegant design with powerful, AI-driven functionality.",
   },
+  profile: {
+    title: 'Profile | Felix Onyango',
+    description: "Learn more about Felix Onyango, Lead Full Stack Developer & Network Engineer with 4+ years experience in React, Node.js, Docker, and infrastructure.",
+  },
   about: {
-    title: 'About | Felix Onyango',
-    description: "Passionate full stack developer and network engineer building high-performance web applications and designing resilient network infrastructures.",
+    title: 'Profile | Felix Onyango',
+    description: "Learn more about Felix Onyango, Lead Full Stack Developer & Network Engineer with 4+ years experience in React, Node.js, Docker, and infrastructure.",
   },
   skills: {
     title: 'Skills | Felix Onyango',
@@ -29,7 +33,7 @@ const META_INFO = {
   },
   resources: {
     title: 'Resources | Felix Onyango',
-    description: 'Access professional documents, case studies, GitHub repositories, and presentation slides.',
+    description: 'Access professional documents, official CV download, case studies, and GitHub repositories.',
   },
   contact: {
     title: 'Contact | Felix Onyango',
@@ -46,7 +50,7 @@ const Header: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
       
-      const sections = ['home', 'about', 'skills', 'projects', 'blog', 'testimonials', 'resources', 'contact'];
+      const sections = ['home', 'profile', 'about', 'skills', 'projects', 'blog', 'testimonials', 'resources', 'contact'];
       let currentSection = 'home';
       
       for (const sectionId of sections) {

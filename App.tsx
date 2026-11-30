@@ -1,7 +1,7 @@
 import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
+import Profile from './components/Profile';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Blog from './components/Blog';
@@ -19,8 +19,8 @@ const App: React.FC = () => {
         <div id="home" className="pt-24">
           <Hero />
         </div>
-        <div id="about" className="pt-24">
-          <About />
+        <div id="profile" className="pt-24">
+          <Profile />
         </div>
         <div id="skills" className="pt-24">
           <Skills />

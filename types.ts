@@ -16,10 +16,13 @@ export interface Project {
 }
 
 export interface BlogPost {
+  id: string;
   title: string;
   excerpt: string;
   tags: string[];
-  url: string;
+  date: string;
+  readTime: string;
+  content: string;
 }
 
 export interface Testimonial {
@@ -29,14 +32,8 @@ export interface Testimonial {
 }
 
 export interface LinkItem {
-  name:string;
+  name: string;
   description: string;
   href: string;
   icon: ReactElement;
-}
-
-// Fix: Add ChatMessage type for use in GeminiChat component.
-export interface ChatMessage {
-  role: 'user' | 'model';
-  text: string;
 }

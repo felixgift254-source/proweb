@@ -2,61 +2,101 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI-Powered Developer Portfolio</title>
-    <meta name="description" content="A personal portfolio for a full stack developer and network engineer, showcasing their skills, projects, and experience." />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="theme-color" content="#1c1917" />
+    <link rel="canonical" href="https://felixonyango.vercel.app/" />
+
+    <title>Felix Onyango | Full Stack Developer & Network Engineer</title>
+    <meta name="description" content="Portfolio of Felix Onyango, Full Stack Developer & Network Engineer in Nairobi, Kenya specializing in React, Node.js, Docker, Starlink setup, network security, and scalable infrastructure." />
+    <meta name="keywords" content="Felix Onyango, Felix Achayo, Full Stack Developer Kenya, Network Engineer Nairobi, React Developer, TypeScript, Node.js, Starlink Installation, Docker, pfSense, ISP Billing System, Web Application Development" />
+    <meta name="author" content="Felix Onyango" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Felix Onyango Portfolio" />
+    <meta property="og:url" content="https://felixonyango.vercel.app/" />
+    <meta property="og:title" content="Felix Onyango | Full Stack Developer & Network Engineer" />
+    <meta property="og:description" content="Bridging high-performance code and resilient infrastructure. Full Stack Developer and Network Engineer specializing in React, TypeScript, Node.js, and enterprise networking." />
+    <meta property="og:image" content="https://felixonyango.vercel.app/profile.jpg" />
+    <meta property="og:image:alt" content="Felix Onyango - Full Stack Developer & Network Engineer" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://felixonyango.vercel.app/" />
+    <meta name="twitter:title" content="Felix Onyango | Full Stack Developer & Network Engineer" />
+    <meta name="twitter:description" content="Bridging high-performance code and resilient infrastructure. Full Stack Developer and Network Engineer specializing in React, TypeScript, Node.js, and enterprise networking." />
+    <meta name="twitter:image" content="https://felixonyango.vercel.app/profile.jpg" />
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-      body {
-        background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
-        background-size: 20px 20px;
-      }
-    </style>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-            },
-            animation: {
-                'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
-                'float': 'float 3s ease-in-out infinite',
-                'fade-in': 'fadeIn 0.3s ease-out forwards',
-            },
-            keyframes: {
-                fadeInUp: {
-                    '0%': { opacity: '0', transform: 'translateY(20px)' },
-                    '100%': { opacity: '1', transform: 'translateY(0)' },
-                },
-                fadeIn: {
-                    '0%': { opacity: '0' },
-                    '100%': { opacity: '1' },
-                },
-                float: {
-                  '0%, 100%': { transform: 'translateY(0)' },
-                  '50%': { transform: 'translateY(-10px)' },
-                },
-            },
-          },
+
+    <!-- Structured Data (JSON-LD Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://felixonyango.vercel.app/#website",
+          "url": "https://felixonyango.vercel.app/",
+          "name": "Felix Onyango - Developer & Network Engineer Portfolio",
+          "description": "Portfolio of Felix Onyango, Full Stack Developer and Network Engineer.",
+          "inLanguage": "en"
         },
-      }
+        {
+          "@type": "Person",
+          "@id": "https://felixonyango.vercel.app/#person",
+          "name": "Felix Onyango",
+          "alternateName": "Felix Achayo",
+          "jobTitle": "Full Stack Developer & Network Engineer",
+          "url": "https://felixonyango.vercel.app/",
+          "image": "https://felixonyango.vercel.app/profile.jpg",
+          "telephone": "+254794020096",
+          "email": "felixachayoonyango@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Nairobi",
+            "addressCountry": "Kenya"
+          },
+          "alumniOf": [
+            {
+              "@type": "EducationalOrganization",
+              "name": "Technical University of Kenya"
+            },
+            {
+              "@type": "EducationalOrganization",
+              "name": "ALX Kenya"
+            }
+          ],
+          "knowsAbout": [
+            "React",
+            "TypeScript",
+            "Node.js",
+            "Express",
+            "Tailwind CSS",
+            "Docker",
+            "pfSense",
+            "TCP/IP Networking",
+            "Starlink Satellite Deployments",
+            "Network Engineering",
+            "PostgreSQL",
+            "Prisma ORM",
+            "M-Pesa API Integration"
+          ],
+          "sameAs": [
+            "https://github.com/felixgift254-source",
+            "https://www.linkedin.com/in/felixonyango"
+          ]
+        }
+      ]
+    }
     </script>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
-  }
-}
-</script>
-</head>
+  </head>
   <body class="bg-stone-900 text-stone-300">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>

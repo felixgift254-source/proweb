@@ -1,0 +1,6 @@
+# Robots.txt for Felix Onyango Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://felixonyango.vercel.app/sitemap.xml

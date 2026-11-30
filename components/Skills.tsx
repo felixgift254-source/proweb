@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { SKILLS } from '../constants';
 
@@ -6,7 +5,7 @@ const Skills: React.FC = () => {
   return (
     <section className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
       <h2 className="text-4xl font-bold text-white mb-12 text-center">Technical Skills</h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
         {SKILLS.map((skill, index) => (
           <div 
             key={skill.name}
